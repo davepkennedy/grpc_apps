@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package bookstore;
+option go_package = "davepkennedy.github.io/bookstore/api";
+
+import "books.proto";
+
+service Bookstore {
+	rpc AddBook (AddBookRequest) returns (AddBookResponse);
+
+	rpc ListBooks (ListBooksRequest) returns (ListBooksResponse);
+}
+
+message AddBookRequest {
+	string title = 1;
+	repeated Author authors = 2;
+}
+
+message AddBookResponse {
+	Book book = 1;
+}
+
+message ListBooksRequest {
+
+}
+
+message ListBooksResponse {
+	repeated Book books = 1;
+}

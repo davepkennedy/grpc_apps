@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package hello;
+option go_package = "hello/api";
+
+
+service HelloWorld {
+	rpc Greet (GreetRequest) returns (GreetResponse);
+}
+
+message GreetRequest {
+	string name = 1;
+}
+
+message GreetResponse {
+	string message = 1;
+}
